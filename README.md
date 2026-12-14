@@ -20,7 +20,9 @@ wind-up, the horn over the siren and a short blip, each on its own key, with a s
 ## Install
 
 1. Copy `ViceNativeELS.asi` into larp-amd's `mods` folder (`Larp\mods`), next to `ViceHook.dll`.
-2. Start the game. `ViceHook.log` gets a `[ViceNativeELS] ready (game 1794606036)` line.
+2. Start the game. `ViceHook.log` gets a `[ViceNativeELS] ready 1.1.0 (game 1794606036)` line.
+
+To update, close the game and replace the old `ViceNativeELS.asi` with the new one.
 
 ## Controls
 
@@ -33,10 +35,14 @@ They work inside a vehicle with an emergency lightbar.
 | L | LB + d-pad right | Next flash pattern (only the patterns this vehicle has) |
 | I | LB + d-pad left | Blip: a short burst of the siren (siren on) |
 | U | LB + A | Siren tone: 1 the siren's own, 2 the horn tone, 3 the horn + stick tone (the sounds the game plays when L3 is held, or L3 with the left stick up) |
-| O (hold) | left stick up | Manual: winds the siren up while held (siren sounding) |
+| O (hold) | left stick up | Manual: winds the siren up while held |
 | Y (hold) | left stick down | Horn (wah) over the siren while held, without turning the siren off |
 
 While LB is held, the d-pad, A and B are kept from the game.
+
+Keyboard **O** also works with the siren muted or off: it sounds only while held (off: the lights flash too), and the
+siren goes back to what it was once the manual has wound down. The controller's left stick up is the game's own input
+and behaves as in the game.
 
 U, O and Y drive the game's own horn and stick inputs, so the tones are the sounds the game itself plays for them.
 They need build 1.0.2.1: on another build the panel shows a struck-through waveform with "1.0.2.1" and those keys do
@@ -49,7 +55,7 @@ letter, the icon of what it does and, for what it switches on, a lamp in its cor
 for the lights, amber for sound. L shows the pattern number, U the tone.
 
 - Lights on: the lightbar icon gets beams. Siren: waves while sounding, an x when muted, bare when off.
-- A key that does nothing right now is dimmed (Y and I with the lights off, O with the siren silent).
+- A key that does nothing right now is dimmed (Y and I with the lights off).
 - With a controller connected the letters turn into the d-pad arm, the A button or the left stick push, and an LB key
   appears.
 - In an emergency or police vehicle without a lightbar, a key press shows the lightbar struck through. In an ordinary

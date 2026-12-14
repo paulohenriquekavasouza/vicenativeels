@@ -236,7 +236,7 @@ void drawHud(const HudState& s) {
     cap(x, ty);
     legend(s, x, ty, "O", kStickUp);
     lamp(x, ty, s.tone == 4 ? kAmber : kLampOff, s.tone == 4 ? kAmber : kLampOff);
-    iconRamp(x + 20, ty + 26, s.tone == 4 ? kOn : s.sound ? kReady : kOff);
+    iconRamp(x + 20, ty + 26, s.tone == 4 ? kOn : kReady);
 
     if (s.pad) {  // LB, held for the d-pad keys and A: its name over a plain d-pad
         x = low(0);

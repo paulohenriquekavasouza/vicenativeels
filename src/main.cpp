@@ -286,6 +286,32 @@ void run(unsigned cmd, Vehicle v) {
         g_muted, g_pattern, VEHICLE::IS_VEHICLE_SIREN_AUDIO_ON(v), g_tone, field);
 }
 
+// O with the siren silent or off: it sounds only while the key is held, then goes back to what it was. With it off, the
+// stick up alone is enough: the game's own routine switches the siren on with the manual already winding.
+enum { kKeptNone, kKeptMuted, kKeptOff };
+int g_manualWas = kKeptNone;
+bool g_manualOn = false;       // the game has switched it on and our pattern is back
+ULONGLONG g_manualUpAt = 0;    // when O was let go: the manual winds down before the siren goes back
+void manualEnd(Vehicle v) {
+    if (g_manualWas == kKeptMuted) {
+        g_muted = true;
+        VEHICLE::SET_VEHICLE_HAS_MUTED_SIRENS(v, true);
+    } else if (g_manualWas == kKeptOff) {
+        setOn(v, false);
+    }
+    g_manualWas = kKeptNone;
+}
+void manualStart(Vehicle v) {
+    if (g_manualWas != kKeptNone || getGameVersion() != kGame1021 || VEHICLE::IS_VEHICLE_SIREN_AUDIO_ON(v)) return;
+    run(0, v);  // lights left on without the siren become ours first; syncs muted and pattern
+    const bool on = VEHICLE::IS_VEHICLE_SIREN_ON(v) != 0;
+    if (on && !g_muted) return;  // already sounding, or still starting
+    g_manualWas = on ? kKeptMuted : kKeptOff;
+    g_manualOn = false;
+    g_muted = false;
+    VEHICLE::SET_VEHICLE_HAS_MUTED_SIRENS(v, false);
+}
+
 // The overlay window's shape, checked once a second (ViceHook draws in its own window, class ViceHookOverlay).
 float aspect() {
     static float a = 16.0f / 9;
@@ -374,10 +400,12 @@ void scriptMain() {
             log("native 0x%016llX is missing in this game (build %u): off", (unsigned long long)id, getGameVersion());
             for (;;) WAIT(1000);
         }
-    log("ready (game %u)", getGameVersion());
+    log("ready 1.1.0 (game %u)", getGameVersion());
     for (;;) {
         const Vehicle v = PED::GET_VEHICLE_PED_IS_USING(PLAYER::PLAYER_PED_ID(), FALSE);
         if (v != g_veh) {
+            if (g_veh.valid()) manualEnd(g_veh);
+            g_manualWas = kKeptNone;
             g_veh = v;
             g_blipAt = 0;
             g_tone = 1;
@@ -420,17 +448,34 @@ void scriptMain() {
         const unsigned cmd = g_pending.exchange(0) | padCommands(lights);
         if (g_manualKey && !(GetAsyncKeyState('O') & 0x8000)) g_manualKey = false;  // a key-up the handler missed
         if (g_hornKey && !(GetAsyncKeyState('Y') & 0x8000)) g_hornKey = false;
+        if (cmd) manualEnd(v);  // the command acts on the siren as it was; a held O starts again below
+        if (lights && cmd) run(cmd, v);
+        if (lights && g_manualKey && !g_blipAt) {
+            g_manualUpAt = 0;
+            manualStart(v);
+        } else if (g_manualWas != kKeptNone) {  // let go: like the stick, the sound winds down instead of being cut
+            if (!g_manualUpAt) g_manualUpAt = GetTickCount64();
+            // ponytail: 8 s cap in case the sound state never leaves "manual"
+            if (!lights || g_blipAt || toneNow(v) != 4 || GetTickCount64() - g_manualUpAt > 8000) manualEnd(v);
+        }
         const bool sounding = lights && VEHICLE::IS_VEHICLE_SIREN_AUDIO_ON(v);
         // The horn stays down at least past the detector's threshold: let go sooner and the game reads a tap, which
         // switches the siren off.
         const ULONGLONG now = GetTickCount64();
-        if (sounding && g_tone >= 2 && !g_hornSince) g_hornSince = now;
+        if (sounding && g_tone >= 2 && !g_hornSince && g_manualWas == kKeptNone) g_hornSince = now;
         const float threshold = getGameVersion() == kGame1021 ? *at<float*>(0x149e2ff24) : 0.0f;
         const ULONGLONG minHold = 250 + (threshold > 0 && threshold < 5 ? ULONGLONG(threshold * 1000) : 1000);
         if (g_hornSince && !(sounding && g_tone >= 2) && now - g_hornSince >= minHold) g_hornSince = 0;
         const bool horn = g_hornSince != 0;
-        const bool stick = sounding && (g_manualKey || (g_tone == 3 && horn && now - g_hornSince >= minHold));
-        if (!patched(g_keepSiren, horn || stick) || !patched(g_horn, horn) || !patched(g_stickUp, stick) ||
+        const bool on = lights && VEHICLE::IS_VEHICLE_SIREN_ON(v);
+        const bool manual = lights && g_manualKey && !g_blipAt;
+        const bool stick = manual || (sounding && g_tone == 3 && horn && now - g_hornSince >= minHold);
+        // The game switches it on in pattern 1: give it ours back, once (from then on the switching on is skipped).
+        if (on && g_manualWas == kKeptOff && !g_manualOn) {
+            g_manualOn = true;
+            if (g_pattern != 1) VEHICLE::_0x23E82748BCEE97B8(v, g_pattern, 0, 0);
+        }
+        if (!patched(g_keepSiren, horn || (stick && on)) || !patched(g_horn, horn) || !patched(g_stickUp, stick) ||
             !patched(g_stickDown, lights && g_hornKey)) {
             g_tone = 1;
             g_manualKey = false;
@@ -438,7 +483,6 @@ void scriptMain() {
             showToast(kToastBuild);
         }
         if (lights) {
-            if (cmd) run(cmd, v);
             hud(v);
         } else if (cmd && v.valid() && emergencyCar(v)) {  // in any other car the keys are left to the game
             showToast(kToastNoLights);
