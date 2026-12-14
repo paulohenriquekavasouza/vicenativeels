@@ -1,5 +1,5 @@
 // ViceNativeELS - emergency lights and siren controls for GTA VI (Xbox build 1.0.2.1 on PC, under ViceHook and
-// larp-amd), built on the game's own siren and lightbar systems.
+// a PC port), built on the game's own siren and lightbar systems.
 //
 // Keyboard: J lights only (or everything off), K siren sound (on / mute), L next flash pattern, I blip, U tone (1 the
 // siren's own, 2 the horn held, 3 the horn held + left stick up), O left stick up while held (manual), Y horn while

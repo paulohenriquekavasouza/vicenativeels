@@ -6,20 +6,20 @@ ELS-style control of the emergency lights and siren for GTA VI, built on the gam
 In a police car, ambulance or fire truck: lights only, siren on or muted, flash patterns, siren tones, the manual
 wind-up, the horn over the siren and a short blip, each on its own key, with a small panel that shows what is on.
 
-**Compatible with ViceHook (ScriptHook VI) and larp-amd**, on GTA VI build 1.0.2.1 (the Xbox build, PE timestamp
-1794606036) running on PC.
+**Compatible with ViceHook (ScriptHook VI)** on PC ports of GTA VI, larp-amd among them, running build 1.0.2.1 (the
+Xbox build, PE timestamp 1794606036).
 
 ![The panel: lights off, siren sounding with tone 2 and the horn, and muted with a controller connected](docs/panel.png)
 
 ## Requirements
 
-- GTA VI 1.0.2.1 running on PC under **larp-amd**.
-- **ViceHook** (ScriptHook VI) installed in larp-amd's `mods` folder; ViceNativeELS is a ViceHook script (`.asi`).
+- A PC port of GTA VI 1.0.2.1.
+- **ViceHook** (ScriptHook VI) installed in your port's `mods` folder; ViceNativeELS is a ViceHook script (`.asi`).
 - Keyboard, or an Xbox / XInput / SDL controller.
 
 ## Install
 
-1. Copy `ViceNativeELS.asi` into larp-amd's `mods` folder (`Larp\mods`), next to `ViceHook.dll`.
+1. Copy `ViceNativeELS.asi` into your port's `mods` folder, next to `ViceHook.dll`.
 2. Start the game. `ViceHook.log` gets a `[ViceNativeELS] ready 1.1.0 (game 1794606036)` line.
 
 To update, close the game and replace the old `ViceNativeELS.asi` with the new one.
@@ -93,7 +93,7 @@ with:
 - **The `[ViceNativeELS]` lines from `ViceHook.log`**, from the start of that session. They hold the game build, every
   vehicle you got in with its class and the patterns found, and every command with the state it left. Paste them as
   text, in a code block.
-- **The versions**: ViceNativeELS (the release you downloaded), ViceHook and larp-amd.
+- **The versions**: ViceNativeELS (the release you downloaded), ViceHook and the port you play on.
 - **The other mods** in the `mods` folder. If you can, check whether it still happens with only ViceHook and
   ViceNativeELS there.
 - A screenshot or short clip of the panel and the car when it is something you see.
