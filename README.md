@@ -11,6 +11,12 @@ Xbox build, PE timestamp 1794606036).
 
 ![The panel: lights off, siren sounding with tone 2 and the horn, and muted with a controller connected](docs/panel.png)
 
+## Support
+
+ViceNativeELS is free. If you'd like to support its development, you can donate on Ko-fi:
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/phkisnice)
+
 ## Requirements
 
 - A PC port of GTA VI 1.0.2.1.
@@ -99,12 +105,6 @@ with:
 - A screenshot or short clip of the panel and the car when it is something you see.
 
 Search the open issues first: if yours is there, add your log and vehicle to it instead of opening a new one.
-
-## Support
-
-ViceNativeELS is free. If you'd like to support its development, you can donate on Ko-fi:
-
-[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/phkisnice)
 
 ## Credits
 
