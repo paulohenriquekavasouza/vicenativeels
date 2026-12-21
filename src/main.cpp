@@ -17,6 +17,7 @@
 #include "main.h"
 #include "natives.h"
 #include "hud.h"
+#include "support.h"
 
 namespace {
 
@@ -400,8 +401,10 @@ void scriptMain() {
             log("native 0x%016llX is missing in this game (build %u): off", (unsigned long long)id, getGameVersion());
             for (;;) WAIT(1000);
         }
-    log("ready 1.1.0 (game %u)", getGameVersion());
+    log("ready 1.1.1 (game %u)", getGameVersion());
+    support::join("ViceNativeELS", "1.1.1");
     for (;;) {
+        support::tick();
         const Vehicle v = PED::GET_VEHICLE_PED_IS_USING(PLAYER::PLAYER_PED_ID(), FALSE);
         if (v != g_veh) {
             if (g_veh.valid()) manualEnd(g_veh);

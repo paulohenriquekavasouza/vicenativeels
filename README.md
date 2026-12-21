@@ -26,7 +26,7 @@ ViceNativeELS is free. If you'd like to support its development, you can donate 
 ## Install
 
 1. Copy `ViceNativeELS.asi` into your port's `mods` folder, next to `ViceHook.dll`.
-2. Start the game. `ViceHook.log` gets a `[ViceNativeELS] ready 1.1.0 (game 1794606036)` line.
+2. Start the game. `ViceHook.log` gets a `[ViceNativeELS] ready 1.1.1 (game 1794606036)` line.
 
 To update, close the game and replace the old `ViceNativeELS.asi` with the new one.
 
